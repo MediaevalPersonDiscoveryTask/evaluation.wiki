@@ -1,7 +1,8 @@
-Field `personName` must only contain lower case latin alphabet characters (`a` to `z`) with diacritical.
+Field `personName` is common to several file format (either reference or submission files).
+It must only contain lower case latin alphabet characters (`a` to `z`) with diacritical.
 Hyphens and white spaces must be replaced by `_` (underscore). 
 
-Whenever possible, person name should include both the first name and the last name.
+Since queries will be made using the `firstname_lastname` convention, person names should include both the first name and the last name, in that order, whenever possible. 
 You may use aliases if the person is only introduced by their alias (e.g. `madonna` for Madonna Louise Ciccone)
 
 #### Example of valid person names
