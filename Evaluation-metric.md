@@ -1,5 +1,7 @@
 ## Official evaluation metric
 
+The official metric for the "Person Discovery" task is the EwMAP (Evidence-weighted Mean Average Precision).
+
 ### Hypotheses
 
 Participants are asked to provide two hypotheses files per run: a [`.label`](File-format#labels-label) and an [`.evidence`](File-format#evidences-evidence) file.
@@ -13,7 +15,8 @@ The `.label` file format is described in the [File format](File-format#labels-la
 
 The `.evidence` file provides the evidence for each unique `personName` in the `.label` file.  
 The `.evidence` file format is described in the [File format](File-format#evidences-evidence) section:  
-`evidencePersonName videoID shotNumber source`
+
+`personName videoID shotNumber source`
 
 A shot is an evidence for a given `personName` if and only if:
 - the face of `personName` face is visible during the shot,
@@ -23,39 +26,22 @@ A shot is an evidence for a given `personName` if and only if:
 
 ### Evaluation of evidences
 
-For each query q (e.g. `nicolas_sarkozy`), the evidence with the higher [Levenshtein ratio](https://rawgit.com/ztane/python-Levenshtein/master/docs/Levenshtein.html#Levenshtein-ratio) r between `evidencePersonName` and `queryPersonName` is chosen to be the evidence for query `q`:
+For each query q (e.g. `nicolas_sarkozy`), the evidence with the higher [Levenshtein ratio](https://rawgit.com/ztane/python-Levenshtein/master/docs/Levenshtein.html#Levenshtein-ratio) r between `evidencePersonName` and `queryPersonName` is chosen to be the evidence for query `q`.
 
+The correctness `C(q)` of the evidence is then computed as follows:
+  - if groundtruth says that this is actually an evidence for `queryPersonName`, then `C(q) = r` if r > 0.95 and `C(q) = 0` otherwise.
+  - if groundtruth says that this is not an evidence, then `C(q) = 0`.
 
+### Evaluation of labels
 
+For each query q (e.g. `nicolas_sarkozy`), shots for which `personName == evidencePersonName` are selected and ranked according to their `confidence` score -- allowing to compute `AP(q)` average precision. 
 
-If the shot defined by the corresponding pair `videoID` / `shotNumber` is 
+Mean Average Precision (MAP) is then computed as the mean of `AP(q)` over all queries q:  
+[[images/MAP.png]]
 
-If 
+### Evidence-weighted Mean Average Precision (EwMAP)
 
-The correctness `C(q)` of this evidence is
- 0 if r < 0.95 and r otherwise.  
-The overall quality of evidences can be computed as the mean of `C(q)` over all queries q.
+In real-world conditions, evidences should help a human annotator double-check the automatically-generated index, even for people they did not know beforehand.
 
-### Evaluation of labels: Mean Average Precision
-
-Based on the `.label` file, we will build and select a set of queries Q following the `personName` convention (e.g. `nicolas_sarkozy`, `barack_obama`).
-
-For each query q (e.g. `nicolas_sarkozy`), the shots for which an hypothesized `personName` is close enough to the query q (based on a normalized Levenshtein distance) are selected and ranked according to their `confidence` score -- allowing to compute `AP(q)` average precision. 
-
-Mean Average Precision (MAP) is computed as the mean of `AP(q)` over all queries q.
-
-### Joint evaluation: Evidence-weighted Mean Average Precision (EwMAP)
-
-In real-world conditions, evidences should help a human annotator double-check the automatically-generated index, even for people they did not know beforehand. Therefore, provided 
-
-Average precision will be modified slightly to take the quality of evidences into account. Hence, instead of a binary judgment (relevant vs. not relevant), shot relevance will be computed as follows (the value of α will be discussed during the development phase):
-
-Correct labels with incorrect evidences would, indeed be use
-
-
-
-
-
-## Alternative evaluation metrics
-
-### Mean Average Precision (MAP)
+Therefore, mean Average Precision is modified slightly to take the correctness of evidences into account:  
+[[images/EwMAP.png]]
