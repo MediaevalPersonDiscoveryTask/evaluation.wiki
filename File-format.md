@@ -30,21 +30,12 @@ BFMTV_PlanetShowBiz_1981-04-17_091700 000023 00054.235 00057.890 0001354 0001440
 `.ref` files provide manual annotation of the list of shots using the following file format:
 
 ```
-videoID shotNumber personName isEvidence evidenceSource
+videoID shotNumber personName
 ```
 
 - `videoID`: unique video identifier
 - `shotNumber`: shot number
 - `personName`: name of a person both visible and speaking during the shot
-- `isEvidence`: boolean indicating whether this shot provides an evidence for `personName`
-  * `true` means the shot is an evidence 
-  * `false` means the shot is not an evidence
-  * `na` means this information is not available
-- `evidenceSource`: indicates the nature of the evidence 
-  * `audio` if the name of the speaker is pronounced in the [-5s, +5s] shot neighborhood
-  * `image` if the name of the speaker is written on screen during the shot
-  * `both` when both `audio` and `image` are true
-  * `na` when `isEvidence` is `na`
 
 In case no-one is both visible and speaking during the shot, the shot simply does not appear in the file.  
 In case `N > 1` people are both visible and speaking during the shot, `N` lines are added to the file (with different `personName`).
@@ -52,8 +43,31 @@ In case `N > 1` people are both visible and speaking during the shot, `N` lines 
 #### Example
 
 ```
-BFMTV_PlanetShowBiz_1981-04-17_091700 000023 johann_poignant true
+BFMTV_PlanetShowBiz_1981-04-17_091700 000023 johann_poignant
 ```
+
+## Evidence reference (.eviref)
+
+`.eviref` files provides the list of shots that can serve as evidence:
+
+```
+videoID shotNumber personName evidenceSource
+```
+
+- `videoID`: unique video identifier
+- `shotNumber`: shot number
+- `personName`: name of a person visible during the shot
+- `evidenceSource`: indicates the nature of the evidence 
+  * `audio` if the name of the speaker is pronounced in the [-5s, +5s] shot neighborhood
+  * `image` if the name of the speaker is written on screen during the shot
+  * `both` when both `audio` and `image` are true
+
+#### Example
+
+```
+BFMTV_PlanetShowBiz_1981-04-17_091700 000023 johann_poignant audio
+```
+
 
 # Submission
 
