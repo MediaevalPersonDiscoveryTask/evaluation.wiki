@@ -37,8 +37,7 @@ videoID shotNumber personName
 - `shotNumber`: shot number
 - `personName`: name of a person both visible and speaking during the shot
 
-In case no-one is both visible and speaking during the shot, the shot simply does not appear in the file.  
-In case `N > 1` people are both visible and speaking during the shot, `N` lines are added to the file (with different `personName`).
+In case no-one is both visible and speaking during the shot, the shot simply does not appear in the file. In case `N > 1` people are both visible and speaking during the shot, `N` lines are added to the file (with different `personName`).
 
 #### Example
 
