@@ -94,10 +94,7 @@ BFMTV_PlanetShowBiz_1981-04-17_091700 000025 yohann_poignent 1.20
 
 ## Evidences (.evidence)
 
-Evidence submission file most contain exactly one line per unique `personName` in label submission file.  
-Each line points to one shot (using its `videoID`/`shotNumber` identifier) that provides evidence for `personName`. 
-
-In case no evidence is provided, the corresponding lines in the label submission file are removed prior evaluation. 
+Evidence submission file most contain exactly one line per unique `personName` in label submission file. Each line points to one shot (using its `videoID`/`shotNumber` identifier) that provides evidence for `personName`. 
 
 ```
 personName videoID shotNumber source
