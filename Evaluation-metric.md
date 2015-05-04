@@ -1,5 +1,3 @@
-## Official evaluation metric
-
 The official metric for the "Person Discovery" task is the EwMAP (Evidence-weighted Mean Average Precision).
 
 ### Hypotheses
