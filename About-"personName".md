@@ -8,7 +8,8 @@ You may use aliases if the person is only introduced by their alias (e.g. `madon
 
 - `johann_poignant` for Johann Poignant
 - `herve_bredin` for Herv**é** Bredin
-- `marie_antoinette_josephe_jeanne_de_habsbourg_lorraine` for Marie**-**Antoinette Jos**è**phe Jeanne de Habsbourg**-**Lorraine 
+- `marie_antoinette_josephe_jeanne_de_habsbourg_lorraine` for Marie**-**Antoinette Jos**è**phe Jeanne de Habsbourg**-**Lorraine
+- `sarkozy_nicolas` is also valid but could be improved by switching to `nicolas_sarkozy`
 
 #### Example of invalid person names
 
