@@ -11,14 +11,14 @@ The `.label` file format is described in the [File format](File-format#labels-la
 
 #### Evidences
 
-The `.evidence` file provides the evidence for each unique `personName` in the `.label` file.
+The `.evidence` file provides the evidence for each unique [`personName`](Person-name) in the `.label` file.
 The `.evidence` file format is described in the [File format](File-format#evidences-evidence) section:  
 
 `personName videoID shotNumber source`
 
-A shot is an evidence for a given `personName` if and only if:
-- the face of `personName` face is visible during the shot,
-- the name of `personName` is
+A shot is an evidence for a given [`personName`](Person-name) if and only if:
+- the face of [`personName`](Person-name) face is visible during the shot,
+- the name of [`personName`](Person-name) is
    * either written on screen during the shot
    * or pronounced during the shot and its [-5s, +5s] neighborhood.
 
