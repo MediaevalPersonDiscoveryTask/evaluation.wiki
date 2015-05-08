@@ -6,7 +6,7 @@ Participants are asked to provide two hypotheses files per run: a [`.label`](Fil
 
 #### Labels
 
-The `.label` file provides, for each shot, the list of `personName` who are both visible and audible.
+The `.label` file provides, for each shot, the list of [`personName`](Person-name) who are both visible and audible.
 The `.label` file format is described in the [File format](File-format#labels-label) section.
 
 #### Evidences
